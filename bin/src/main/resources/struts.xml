@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 2.5//EN" "http://struts.apache.org/dtds/struts-2.5.dtd">
+<struts>
+	<constant name="struts.devMode" value="true" />
+
+	<package name="default" extends="struts-default" namespace="/">
+		<interceptors>
+			<interceptor name="hibernateSessionInterceptor"
+				class="interceptor.HibernateSessionInterceptor" />
+			<interceptor-stack name="hibernateStack">
+				<interceptor-ref name="hibernateSessionInterceptor" />
+				<interceptor-ref name="defaultStack" />
+
+			</interceptor-stack>
+		</interceptors>
+
+		<action name="" class="actions.EventManagerAction"
+			method="execute">
+			<interceptor-ref name="hibernateStack"></interceptor-ref>
+			<result>/WEB-INF/content/index.jsp</result>
+		</action>
+
+		<action name="index" class="actions.EventManagerAction"
+			method="execute">
+			<interceptor-ref name="hibernateStack"></interceptor-ref>
+			<result>/WEB-INF/content/index.jsp</result>
+		</action>
+
+		<action name="AddEvent" class="actions.AddEventAction"
+			method="execute">
+			<interceptor-ref name="hibernateStack"></interceptor-ref>
+			<result name="success" type="redirect">/index</result>
+		</action>
+	</package>
+</struts>
